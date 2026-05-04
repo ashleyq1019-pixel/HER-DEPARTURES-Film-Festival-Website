@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Departure | Film Festival</title>
+    <!-- 引入字体 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Special+Elite&family=Courier+Prime&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 背景层：星夜 + 大海 + 沙滩 + 月亮 + 海浪 -->
+    <div class="bg-sky"></div>
+    <div class="bg-moon"></div>
+    <div class="bg-stars"></div>
+    <div class="bg-ocean"></div>
+    <div class="bg-beach"></div>
+    <div class="bg-wave"></div>
+    <div class="grain-overlay"></div>
+
+    <!-- 主应用容器 -->
+    <main id="app" class="app-container">
+        
+        <!-- ================= 主页：票根墙 ================= -->
+        <div id="homeView" class="home-view">
+            <div class="disclaimer-bar">
+    <p><strong>Disclaimer:</strong> This is a student project created for academic purposes only. All venue, personnel, date, and event information presented on this site is entirely fictional. <em>Her Departures</em> is not a real film festival.</p>
+</div>
+            <div class="hero-image">
+    <img src="https://i.postimg.cc/qMrKDzjM/gpt-2-0.jpg">
+</div>
+<header class="festival-header">
+    <p class="festival-label">a film festival</p>
+  <h1 class="festival-title">HER DEPARTURES</h1>
+<div class="subtitle">To turn away is to arrive.</div>
+    <div class="header-statement-wide">
+    <p>Some departures are deafening; others unfold in the space between one breath and the next.</p>
+    <p>The roar of an engine in a canyon leap, the sharp crack of a scooter chain hitting the ground. Or a monologue as light as a sigh, a campfire fading in the rearview mirror, an ordinary afternoon when, after countless compromises, a decision is finally made.</p>
+    <p>This festival attends not only to visible ruptures, but also to quieter, harder-to-name moments. <em>Her Departures</em> does not frame leaving as victory. It promises neither liberation nor arrival; instead, it presents departure as an act within uncertainty: when a woman stops staying and starts to move.</p>
+    <p>Across five films spanning more than three decades and multiple cultural contexts, this program traces different forms of female departure.</p>
+</div>
+</header>
+
+            <!-- 预告片区域 -->
+            <div class="trailer-section-wide">
+                <div class="trailer-container-wide">
+                    <div class="trailer-placeholder-wide">
+                        <div class="sonar-wide"></div>
+                        <iframe 
+    src="https://www.youtube.com/embed/0mIMVhWOjB4" 
+    width="100%" 
+    height="500" 
+    frameborder="0" 
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+    allowfullscreen>
+</iframe>
+                    </div>
+                    <p class="trailer-note-wide">[ Festival Trailer — For Academic Use Only ]</p>
+                </div>
+            </div>
+
+            <!-- 票根墙：横向排列 -->
+            <div class="tickets-wall-row">
+                <!-- 1. THELMA & LOUISE -->
+                <div class="ticket-card film-ticket" data-film="thelma">
+                    <div class="ticket-card-inner">
+                        <div class="ticket-poster">
+                            <img src="https://cdn.quotesgram.com/img/62/54/2042447786-010-thelma-and-louise-theredlist.jpg" alt="Thelma & Louise" onerror="this.style.opacity='0.3'">
+                        </div>
+                        <div class="ticket-stub">
+                            <div class="departure-badge">TICKET 01</div>
+                            <div class="route-mini">
+                                <div class="from-to-mini"><span>FROM</span> A Contained Life</div>
+                                <div class="from-to-mini"><span>TO</span> An Irreversible Leap</div>
+                            </div>
+                            <div class="film-title-mini">Thelma & Louise</div>
+                            <div class="film-year">1991 · Ridley Scott · 2h 10m</div>
+                            <div class="ticket-tear-mini"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. ANGELS WEAR WHITE -->
+                <div class="ticket-card film-ticket" data-film="angels">
+                    <div class="ticket-card-inner">
+                        <div class="ticket-poster">
+                            <img src="https://ts4.tc.mm.bing.net/th/id/OIP-C.j9DwvOQdorTi9D8fpMBNiAHaEA?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Angels Wear White" onerror="this.style.opacity='0.3'">
+                        </div>
+                        <div class="ticket-stub">
+                            <div class="departure-badge">TICKET 02</div>
+                            <div class="route-mini">
+                                <div class="from-to-mini"><span>FROM</span> The Invisible Margins</div>
+                                <div class="from-to-mini"><span>TO</span> Becoming Seen</div>
+                            </div>
+                           <div class="film-title-mini">Angels Wear White (Jia Nian Hua)</div>
+                            <div class="film-year">2017 · Vivian Qu · 1h 47m</div>
+                            <div class="ticket-tear-mini"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. SPRING TIDE -->
+                <div class="ticket-card film-ticket" data-film="springtide">
+                    <div class="ticket-card-inner">
+                        <div class="ticket-poster">
+                            <img src="https://pic1.zhimg.com/v2-d840db8f60d04796bd28e54183632ee4_b.jpg" alt="Spring Tide" onerror="this.style.opacity='0.3'">
+                        </div>
+                        <div class="ticket-stub">
+                            <div class="departure-badge">TICKET 03</div>
+                            <div class="route-mini">
+                                <div class="from-to-mini"><span>FROM</span> Silence as Captivity</div>
+                                <div class="from-to-mini"><span>TO</span> Silence as Departure</div>
+                            </div>
+                            <div class="film-title-mini">Spring Tide (Chun Chao)</div>
+                            <div class="film-year">2019 · Lina Yang · 2h 4m</div>
+                            <div class="ticket-tear-mini"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. NOMADLAND -->
+                <div class="ticket-card film-ticket" data-film="nomadland">
+                    <div class="ticket-card-inner">
+                        <div class="ticket-poster">
+                            <img src="https://wallpaperaccess.com/full/9114690.jpg" alt="Nomadland" onerror="this.style.opacity='0.3'">
+                        </div>
+                        <div class="ticket-stub">
+                            <div class="departure-badge">TICKET 04</div>
+                            <div class="route-mini">
+                                <div class="from-to-mini"><span>FROM</span> A Fixed House</div>
+                                <div class="from-to-mini"><span>TO</span> A Mobile Belonging</div>
+                            </div>
+                            <div class="film-title-mini">Nomadland</div>
+                            <div class="film-year">2020 · Chloé Zhao · 1h 47m</div>
+                            <div class="ticket-tear-mini"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. LIKE A ROLLING STONE -->
+                <div class="ticket-card film-ticket" data-film="determined">
+                    <div class="ticket-card-inner">
+                        <div class="ticket-poster">
+                            <img src="https://files.cbnweek.com/66df0c35a6954f71a98cb5b7b0ed39b7_1200x675" alt="Like A Rolling Stone" onerror="this.style.opacity='0.3'">
+                        </div>
+                        <div class="ticket-stub">
+                            <div class="departure-badge">TICKET 05</div>
+                            <div class="route-mini">
+                                <div class="from-to-mini"><span>FROM</span> The Role of Wife and Mother</div>
+                                <div class="from-to-mini"><span>TO</span> A Road Without an Endpoint</div>
+                            </div>
+                            <div class="film-title-mini">Like A Rolling Stone (Chu Zou De Jue Xin)</div>
+                            <div class="film-year">2024 · Lichuan Yin · 1h 46m</div>
+                            <div class="ticket-tear-mini"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 电影节活动信息 -->
+            <div class="festival-info-section">
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="info-label">Date</div>
+                        <div class="info-value">May 15 – 21, 2026</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Location</div>
+                        <div class="info-value">Lighthouse Cinema · Ningbo, China</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Presented by</div>
+                        <div class="info-value">HERS Foundation</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Festival Director</div>
+                        <div class="info-value">Ashley QI</div>
+                    </div>
+                </div>
+                <div class="info-grid sponsors">
+                    <div class="info-item">
+                        <div class="info-label">Lead Sponsor</div>
+                        <div class="info-value">LUNAR Collective</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Supporting Partners</div>
+                        <div class="info-value">HerFrame · Salt & Light Pictures · The Roaming Fund</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Special Guests</div>
+                        <div class="info-value">Chloé Zhao (virtual) · Vivian Qu · Yin Lichuan · Su Min</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Hosted by</div>
+                        <div class="info-value">Dr. Max · Film Curator & Writer</div>
+                    </div>
+                </div>
+                <div class="festival-note">
+                    <p>All screenings followed by conversations with filmmakers and scholars. Tickets on sale April 1, 2026.</p>
+                    <p>This is a student project. All information presented in this table is fictional.</p>
+                </div>
+            </div>
+
+           <footer class="festival-footer">
+    <div class="tagline">Fog ahead. Road below.</div>
+    <div class="closing-line">This festival does not chart the way; it merely gathers the steps.</div>
+</footer>
+        </div>
+
+        <!-- ================= 子页面容器 ================= -->
+        <div id="filmView" class="film-view hidden">
+            <button id="backBtn" class="back-btn">← RETURN TO TICKET WALL</button>
+            <div id="filmDetailContainer" class="film-detail-container"></div>
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

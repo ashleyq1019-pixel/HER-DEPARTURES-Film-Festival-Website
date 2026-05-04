@@ -1,0 +1,412 @@
+/* ===== 全局重置 ===== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    min-height: 100vh;
+    background: #0a1128;
+    font-family: 'Courier Prime', monospace;
+    color: #e8dcc8;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* ===== 背景意象层 ===== */
+.bg-sky, .bg-moon, .bg-stars, .bg-ocean, .bg-beach, .bg-wave {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: -5;
+}
+.bg-sky { background: radial-gradient(circle at 20% 30%, #2a3f5e, #0e1a2b 70%, #050a14 100%); }
+.bg-moon { background: radial-gradient(circle at 85% 18%, #f9e0a0 0%, #e4b86c 30%, transparent 60%); opacity: 0.75; mix-blend-mode: soft-light; }
+.bg-moon::after {
+    content: ""; position: absolute; top: 10%; right: 12%; width: 120px; height: 120px;
+    background: radial-gradient(circle, #fff9e6 10%, #f2d98b 40%, transparent 80%);
+    border-radius: 50%; box-shadow: 0 0 60px #f9e07666, 0 0 120px #b38b4066; filter: blur(2px);
+}
+.bg-stars {
+    background: transparent;
+    box-shadow: 80px 60px 0 0 #fff, 300px 120px 0 0 #ffe9c4, 550px 40px 0 0 #b0c6e0, 780px 200px 0 0 #fff,
+                180px 280px 0 0 #f0e6d2, 900px 100px 0 0 #ffe9c4, 40px 380px 0 0 #ffffff, 480px 420px 0 0 #d4e0f0,
+                1050px 320px 0 0 #fff9e6, 260px 520px 0 0 #b8cce4, 650px 580px 0 0 #ffe9c4, 980px 480px 0 0 #ffffff;
+    opacity: 0.8; animation: twinkle 6s infinite alternate;
+}
+@keyframes twinkle {
+    0% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+.bg-ocean { background: linear-gradient(to top, #021124 0%, #0a1c3a 40%, transparent 80%); bottom: 0; top: auto; height: 45%; }
+.bg-beach { background: linear-gradient(to top, #3a2e28 0%, #5e4d3e 30%, transparent 70%); bottom: 0; top: auto; height: 25%; mix-blend-mode: overlay; opacity: 0.7; }
+.bg-wave {
+    background: repeating-linear-gradient(transparent 0px, #7a9bcb33 2px, transparent 6px);
+    bottom: 0; top: auto; height: 30%; mask-image: linear-gradient(to top, black, transparent);
+    animation: waveMove 12s infinite linear;
+}
+@keyframes waveMove { 0% { background-position: 0 0; } 100% { background-position: 100px 0; } }
+
+.grain-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIj48ZmlsdGVyIGlkPSJmIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iLjc1IiBudW1PY3RhdmVzPSIzIiAvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbHRlcj0idXJsKCNmKSIgb3BhY2l0eT0iMC4wNSIgLz48L3N2Zz4=');
+    opacity: 0.3; pointer-events: none; z-index: -1; mix-blend-mode: overlay;
+}
+
+/* ===== 主容器 ===== */
+.app-container { max-width: 1600px; margin: 0 auto; padding: 2rem 2rem 4rem; position: relative; z-index: 10; }
+
+/* ===== 页眉 ===== */
+.festival-header { text-align: center; margin-bottom: 3.5rem; }
+.festival-label {
+    font-family: 'Special Elite', cursive;
+    font-size: 1.6rem;
+    letter-spacing: 5px;
+    color: #d4af7a;
+    text-transform: uppercase;
+    margin-bottom: 0.25rem;
+    opacity: 0.8;
+}
+.festival-title {
+    font-family: 'Cormorant Garamond', serif; font-size: clamp(3.8rem, 12vw, 6.5rem);
+    font-weight: 600; letter-spacing: 12px; color: #f3e9d2;
+    text-shadow: 0 0 30px #b38b4066, 2px 4px 15px #00000080; margin-bottom: 0.5rem;
+}
+/* ↓↓↓ 修改后的副标题 is itself an arrival ↓↓↓ */
+.subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-style: italic;
+    letter-spacing: 3px;
+    color: #c0b7a2;
+    margin-bottom: 2.5rem;
+    border-bottom: 1px dashed #7a6a5a;
+    padding-bottom: 1.2rem;
+    display: inline-block;
+}
+/* ↑↑↑ 修改结束 ↑↑↑ */
+.header-statement-wide {
+    max-width: 1380px; margin: 0 auto; text-align: left; font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; 
+    color: #d9cdb3; line-height: 1.5; background: #0e1a2bcc; backdrop-filter: blur(8px);
+    padding: 2.5rem 2rem; border-left: 6px solid #d4af7a;
+    box-shadow: 0 15px 30px -5px #000000b3, inset 0 0 0 1px #b38b4033; border-radius: 2px;
+}
+.header-statement-wide p { margin-bottom: 1.4rem; }
+.header-statement-wide em { color: #e6d5b8; font-style: italic; }
+
+/* ===== 预告片区 ===== */
+.trailer-section-wide {
+    max-width: 1400px;
+    margin: 3rem auto 4rem;
+    padding: 0 1rem;
+}
+
+.trailer-container-wide {
+    background: #0c1428e6;
+    border: 2px solid #b38b40;
+    box-shadow: inset 0 0 40px #000000, 0 15px 30px #00000080, 0 0 30px #b38b4033;
+    padding: 2.5rem 2rem;
+}
+
+.trailer-placeholder-wide {
+    min-height: 50px;           /* 从 360px 改为 50px，几乎是视频高度，极大压缩上下留白 */
+    background: #030614;
+    color: #d4af7a;
+    font-family: 'Special Elite', cursive;
+    border: 1px solid #b38b4066;
+    /* 删除了 display: flex 和 align-items/justify-content，视频不再居中，直接顶上去 */
+}
+
+/* 下面这3个样式（sonar-wide, pulse, pulse-text-wide）已经不用了，可以全部删掉 */
+.sonar-wide {
+    display: none; /* 你也可以直接删除这个选择器 */
+}
+
+@keyframes pulse {
+    /* 同样可以删除 */
+}
+
+.pulse-text-wide {
+    display: none; /* 或者直接删除 */
+}
+
+.trailer-note-wide {
+    text-align: center;
+    margin-top: 20px;
+    color: #9aaec2;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+}
+
+/* ===== 票根墙 ===== */
+.tickets-wall-row {
+    display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start;
+    gap: 1.5rem; margin: 4rem 0 3rem;
+}
+.ticket-card {
+    width: 240px; background: linear-gradient(145deg, #efe6d8, #d6c8b3);
+    border-radius: 4px; box-shadow: 0 15px 30px -8px #000000cc, 0 0 0 1px #b38b4033, 0 0 0 3px #4a3e2e inset, 0 0 20px #b38b4022;
+    cursor: pointer; transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1);
+    transform: rotate(var(--rot, 0deg)) translateX(var(--x-off, 0)) translateY(var(--y-off, 0));
+    flex-shrink: 0;
+}
+.ticket-card:nth-child(1) { --rot: -1deg; --x-off: 0; --y-off: 5px; }
+.ticket-card:nth-child(2) { --rot: 1.2deg; --x-off: 0; --y-off: -8px; }
+.ticket-card:nth-child(3) { --rot: -0.8deg; --x-off: 0; --y-off: 15px; }
+.ticket-card:nth-child(4) { --rot: 1deg; --x-off: 0; --y-off: -12px; }
+.ticket-card:nth-child(5) { --rot: -1.3deg; --x-off: 0; --y-off: 10px; }
+.ticket-card:hover {
+    transform: rotate(0deg) translateY(-10px) scale(1.02);
+    box-shadow: 0 25px 40px -5px #000000e6, 0 0 0 2px #d4af7a, 0 0 0 5px #3a2e28 inset, 0 0 30px #d4af7a99;
+    z-index: 20;
+}
+.ticket-card-inner { display: flex; flex-direction: column; height: 100%; }
+.ticket-poster { width: 100%; height: 160px; overflow: hidden; border-bottom: 3px solid #b38b40; }
+.ticket-poster img { width: 100%; height: 100%; object-fit: cover; filter: sepia(0.4) contrast(1.1); transition: filter 0.5s; }
+.ticket-card:hover .ticket-poster img { filter: sepia(0) contrast(1.2); }
+.ticket-stub { padding: 1rem 0.8rem; position: relative; background: rgba(0,0,0,0.02); }
+.departure-badge {
+    font-family: 'Special Elite', cursive; font-size: 0.9rem; color: #7a4e3c;
+    letter-spacing: 1px; margin-bottom: 0.5rem; border-bottom: 1px dashed #a44c53; padding-bottom: 0.3rem;
+}
+.route-mini { margin-bottom: 0.8rem; }
+.from-to-mini {
+    font-size: 0.7rem; margin-bottom: 0.2rem; color: #3a2c24;
+}
+.from-to-mini span { font-family: 'Special Elite', cursive; color: #a44c53; margin-right: 4px; font-weight: bold; }
+.film-title-mini {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 700; color: #1e1612;
+    margin: 0.3rem 0 0.1rem;
+}
+.film-year { font-size: 0.7rem; color: #5a4a3e; letter-spacing: 0.5px; }
+.ticket-tear-mini {
+    position: absolute; right: -2px; top: 0; height: 100%; width: 8px;
+    background: repeating-linear-gradient(0deg, transparent, transparent 5px, #b8a38a 5px, #b8a38a 7px);
+}
+
+/* ===== 电影节活动信息 ===== */
+.festival-info-section {
+    max-width: 1200px; margin: 4rem auto 2rem; background: #0e1a2bcc; backdrop-filter: blur(8px);
+    border: 1px solid #b38b40; box-shadow: 0 15px 30px -5px #000000b3, inset 0 0 0 1px #b38b4033;
+    padding: 2.5rem; border-radius: 4px;
+}
+.info-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem;
+    margin-bottom: 2rem;
+}
+.sponsors { border-top: 1px dashed #b38b4066; padding-top: 2rem; }
+.info-label {
+    font-family: 'Special Elite', cursive; font-size: 0.8rem; color: #b84a3c;
+    letter-spacing: 2px; text-transform: uppercase; margin-bottom: 0.5rem;
+}
+.info-value {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: #f0e6d2;
+    font-weight: 500; letter-spacing: 0.5px;
+}
+.festival-note {
+    text-align: center; margin-top: 2rem; padding-top: 1.5rem;
+    border-top: 1px solid #b38b4066; font-style: italic; color: #b0c4d9;
+}
+
+/* ===== 页脚 ===== */
+.festival-footer { text-align: center; margin-top: 3rem; padding: 2rem 1rem; border-top: 1px solid #b38b4066; }
+.tagline { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: #e0d6c4; margin-bottom: 1.5rem; font-style: italic; text-shadow: 0 0 15px #b38b40; }
+.closing-line { color: #a0b8cc; font-size: 0.9rem; letter-spacing: 2px; }
+
+/* ===== 子页面 ===== */
+.hidden { display: none !important; }
+
+.film-view {
+    --bg-image: none;
+    position: relative;
+    min-height: 100vh;
+}
+
+.film-view::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: var(--bg-image);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0.25;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.film-view > * {
+    position: relative;
+    z-index: 2;
+}
+
+.back-btn {
+    background: transparent; border: 2px solid #d4af7a; color: #f0e6d2;
+    font-family: 'Special Elite', cursive; font-size: 1rem; padding: 0.8rem 2rem;
+    cursor: pointer; margin-bottom: 2rem; transition: all 0.3s ease-in-out;
+    backdrop-filter: blur(5px);
+}
+.back-btn:hover { background: #d4af7a20; box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.8); }
+
+.film-detail-container { max-width: 1200px; margin: 0 auto; }
+
+.film-detail-card {
+    background: linear-gradient(145deg, #1a2a40dd, #0e1a2bee); backdrop-filter: blur(8px);
+    border: 1px solid #b38b40; box-shadow: 0 25px 50px -10px #000000, 0 0 0 1px #b38b4033 inset, 0 0 30px #b38b4022;
+    padding: 2.5rem; border-radius: 4px;
+}
+
+.film-detail-header { display: flex; gap: 2.5rem; margin-bottom: 2.5rem; flex-wrap: wrap; }
+
+/* ----- 统一主海报尺寸（所有电影一致） ----- */
+.film-poster-large { 
+    width: 350px;                /* 固定宽度 */
+    height: 240px;               /* 固定高度，所有电影一致 */
+    flex-shrink: 0; 
+    overflow: hidden; 
+    border: 6px solid #b38b40; 
+    box-shadow: 0 10px 25px #00000080; 
+    background: #1a2a40; 
+}
+.film-poster-large img { 
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover;           /* 填满容器，不留黑边 */
+    object-position: 50% 50%;    /* 默认居中 */
+    filter: sepia(0.3); 
+    transition: 0.4s; 
+    display: block;
+}
+
+/* 春潮主海报向下偏移 (独立规则) */
+.poster-shift-down {
+    object-position: 50% 70% !important;  /* 数值越大越偏下 */
+}
+
+.film-poster-large img:hover { filter: sepia(0); }
+
+.film-intro { flex: 1; }
+.film-intro h2 { font-family: 'Cormorant Garamond', serif; font-size: 3.5rem; color: #f3e9d2; margin-bottom: 0.5rem; }
+.film-meta-large { font-size: 1.1rem; color: #d4af7a; margin-bottom: 1.5rem; letter-spacing: 2px; }
+.departure-route-large { margin: 1.5rem 0; padding: 1.2rem; background: #0a1128aa; border-left: 4px solid #b84a3c; }
+.route-item { display: flex; margin-bottom: 0.5rem; font-size: 1.1rem; }
+.route-item .label { width: 70px; font-family: 'Special Elite', cursive; color: #b84a3c; }
+.route-item .value { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 1.4rem; color: #f0e6d2; }
+
+.film-synopsis-full { font-family: 'Courier Prime', monospace; line-height: 1.8; color: #d9cdb3; margin: 2rem 0; font-size: 1rem; }
+.film-synopsis-full p { margin-bottom: 1.2rem; }
+
+/* ----- 统一剧照尺寸（所有电影一致） ----- */
+.film-gallery { 
+    display: flex; 
+    gap: 1rem; 
+    flex-wrap: wrap; 
+    margin: 2rem 0; 
+}
+.gallery-img { 
+    width: calc(33.33% - 0.7rem); 
+    height: 220px;               /* 固定高度，与末路狂花一致 */
+    border: 3px solid #7a6a5a; 
+    transition: 0.3s; 
+    filter: grayscale(0.5); 
+    overflow: hidden; 
+    background: #1a2a40; 
+}
+.gallery-img:hover { 
+    filter: grayscale(0); 
+    border-color: #d4af7a; 
+    transform: scale(1.02); 
+}
+.gallery-img img { 
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover;           /* 填满，不留黑边 */
+    display: block; 
+}
+
+.quote-block { margin: 2rem 0; padding: 1.5rem; border: 1px dashed #b38b40; background: #0e1a2b80; }
+.quote-block p { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: #e6d5b8; font-style: italic; }
+.quote-author { margin-top: 0.5rem; color: #a0b8cc; text-align: right; }
+
+/* 响应式 */
+@media (max-width: 1100px) {
+    .tickets-wall-row { flex-wrap: wrap; }
+    .info-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 700px) {
+    .app-container { padding: 1rem; }
+    .header-statement-wide { padding: 1.5rem; }
+    .film-detail-header { flex-direction: column; }
+    .film-poster-large { width: 100%; height: auto; }
+    .gallery-img { width: 100%; height: auto; }
+    .info-grid { grid-template-columns: 1fr; }
+}
+/* ===== 顶部全宽横版图 ===== */
+/* ===== 顶部声明栏 ===== */
+.disclaimer-bar {
+    max-width: 1400px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 1rem;
+    padding: 0 1rem;
+    text-align: center;
+}
+
+.disclaimer-bar p {
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.7rem;
+    color: #7a8a9a;
+    letter-spacing: 1px;
+    line-height: 1.5;
+}
+
+.disclaimer-bar strong {
+    color: #d4af7a;
+    font-weight: 700;
+}
+
+.disclaimer-bar em {
+    color: #c0b7a2;
+    font-style: italic;
+}
+.hero-image {
+    max-width: 1400px;          /* 与预告片统一 */
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 2rem;
+    padding: 0 1rem;           /* 左右留白与预告片相同 */
+}
+
+.hero-image img {
+    width: 100%;
+    height: auto;
+    display: block;             /* 移除图片底部的默认空隙 */
+    max-height: 460px;          /* 可按需调整最大高度 */
+    object-fit: cover;          /* 保持比例并填满容器，必要时裁切 */
+    background-color: #1a2a40; /* 图片加载前或失败时的占位背景 */
+}
+/* ===== 顶部声明栏 ===== */
+.disclaimer-bar {
+    max-width: 1400px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 1rem;
+    padding: 0 1rem;
+    text-align: center;
+}
+
+.disclaimer-bar p {
+    font-family: 'Courier Prime', monospace;
+    font-size: 1.2rem;   /* 修改这里：从原来的 0.7rem 增大为 0.9rem */
+    color: #7a8a9a;
+    letter-spacing: 1px;
+    line-height: 1.5;
+}
+
+.disclaimer-bar strong {
+    color: #d4af7a;
+    font-weight: 700;
+}
+
+.disclaimer-bar em {
+    color: #c0b7a2;
+    font-style: italic;
+}
